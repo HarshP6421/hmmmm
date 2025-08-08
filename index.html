@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Rakshabandhan 🎉</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Page 1: Initial Greeting -->
+    <div id="page1" class="page active">
+      <div class="container">
+        <h1 class="main-title">🎉 Happy Rakshabandhan! 🎉</h1>
+        <p class="subtitle">
+          Bass itna hi bahut mamuli hai tu<br />tere liye itne efforts nahi kar
+          raha mai 😏
+        </p>
+        <button id="startBtn" class="hidden-btn">
+          Yakeen na ho click karle
+        </button>
+      </div>
+    </div>
+
+    <!-- Page 2: First Tease -->
+    <div id="page2" class="page">
+      <div class="container">
+        <h2 class="tease-text">
+          Kaha na bro kuch nahi<br />normal fellow you are 😏😏😏
+        </h2>
+        <button id="continueBtn1" class="continue-btn">
+          Click to continue
+        </button>
+      </div>
+    </div>
+
+    <!-- Page 3: Button Chase Game -->
+    <div id="page3" class="page">
+      <div class="container">
+        <h2 id="gameText" class="game-text hidden">Try again 😏😏</h2>
+        <button id="chaseBtn" class="chase-btn">Click me if you can!</button>
+      </div>
+    </div>
+
+    <!-- Page 4: Countdown -->
+    <div id="page4" class="page">
+      <div class="container">
+        <div id="countdown" class="countdown">3</div>
+        <div id="heart" class="heart hidden">❤️</div>
+      </div>
+    </div>
+
+    <!-- Page 5: Video -->
+    <div id="page5" class="page">
+      <div class="container">
+        <video id="mainVideo" class="main-video" controls autoplay>
+          <source src="rakshabandhan_video.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+      </div>
+    </div>
+
+    <!-- Audio for heart beat -->
+    <audio id="heartbeat" preload="auto">
+      <source src="heartbeat_sound.mp3" type="audio/mpeg" />
+      <source src="heartbeat_sound.wav" type="audio/wav" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
