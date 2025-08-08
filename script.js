@@ -15,14 +15,25 @@ function setupEventListeners() {
         const startBtn = document.getElementById('startBtn');
         if (startBtn) {
             startBtn.style.opacity = '1';
+            startBtn.style.pointerEvents = 'auto';
             startBtn.addEventListener('click', () => showPage(2));
+            // Fallback for touch devices
+            startBtn.addEventListener('touchstart', function(e) {
+                e.preventDefault();
+                showPage(2);
+            }, { passive: false });
         }
     }, 4000);
 
     // Page 2: Continue button
     const continueBtn1 = document.getElementById('continueBtn1');
     if (continueBtn1) {
+        continueBtn1.style.pointerEvents = 'auto';
         continueBtn1.addEventListener('click', () => showPage(3));
+        continueBtn1.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            showPage(3);
+        }, { passive: false });
     }
 
     // Page 3: Chase button game
@@ -53,9 +64,9 @@ function setupChaseGame() {
     const chaseBtn = document.getElementById('chaseBtn');
     if (!chaseBtn) return;
 
-    chaseBtn.addEventListener('click', () => {
+    const chaseHandler = (e) => {
+        if (e) e.preventDefault();
         attemptCount++;
-        
         // Show and update text based on attempt
         const gameText = document.getElementById('gameText');
         if (gameText) {
@@ -66,16 +77,15 @@ function setupChaseGame() {
                 gameText.textContent = 'Acha acha ek akhiri baar';
             }
         }
-
         if (attemptCount >= maxAttempts) {
-            // Game over, proceed to next page
             showPage(4);
             return;
         }
-
-        // Move button to random position
         moveButtonRandomly(chaseBtn);
-    });
+    };
+    chaseBtn.style.pointerEvents = 'auto';
+    chaseBtn.addEventListener('click', chaseHandler);
+    chaseBtn.addEventListener('touchstart', chaseHandler, { passive: false });
 }
 
 function moveButtonRandomly(button) {
